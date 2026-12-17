@@ -1,0 +1,17 @@
+
+> wse-6-new@1.0.0 testapi
+> node --env-file=.env client.cjs
+
+PASS Tanpa token: 401 (harapan 401)
+PASS API key salah: 401 (harapan 401)
+PASS Login pembaca: 200 (harapan 200)
+PASS Pembaca membaca: 200 (harapan 200)
+PASS Pembaca ditolak membuat: 403 (harapan 403)
+PASS Login admin: 200 (harapan 200)
+PASS Admin membuat buku: 201 (harapan 201)
+PASS Header Location: /api/buku/3 (harapan /api/buku/3)
+PASS Admin menghapus: 204 (harapan 204)
+PASS Validasi tipe: 400 (harapan 400)
+PASS Logout admin: 204 (harapan 204)
+PASS Token dicabut: 401 (harapan 401)
+HASIL: 12/12 lulus

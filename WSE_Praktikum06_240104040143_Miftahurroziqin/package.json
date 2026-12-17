@@ -1,0 +1,23 @@
+{
+  "name": "wse-6-new",
+  "version": "1.0.0",
+  "description": "Praktikum 06 Keamanan Dasar Web Service",
+  "main": "server.cjs",
+  "scripts": {
+    "start": "node --env-file=.env server.cjs",
+    "docs": "node scripts/generate-openapi.cjs",
+    "testapi": "node --env-file=.env client.cjs",
+    "matrix": "node --env-file=.env test-matrix.cjs"
+  },
+  "keywords": [],
+  "author": "Miftahurroziqin(240104040143)",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "5.3.0",
+    "swagger-ui-express": "5.0.1"
+  },
+  "directories": {
+    "doc": "docs"
+  }
+}

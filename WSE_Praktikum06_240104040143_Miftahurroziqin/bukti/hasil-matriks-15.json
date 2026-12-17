@@ -1,0 +1,167 @@
+[
+  {
+    "no": "01",
+    "skenario": "GET /api/buku tanpa Authorization",
+    "harapan": "401 TOKEN_REQUIRED",
+    "kontrolRisiko": "Broken authentication (OWASP API2)",
+    "statusAktual": 401,
+    "kodeError": "TOKEN_REQUIRED",
+    "pesanError": "Bearer token wajib dikirim.",
+    "lulus": true,
+    "keterangan": "Request ditolak karena header Authorization tidak dikirimkan."
+  },
+  {
+    "no": "02",
+    "skenario": "Login dengan x-api-key salah",
+    "harapan": "401 INVALID_API_KEY",
+    "kontrolRisiko": "Identitas aplikasi (API Key)",
+    "statusAktual": 401,
+    "kodeError": "INVALID_API_KEY",
+    "pesanError": "API key tidak valid.",
+    "lulus": true,
+    "keterangan": "Aplikasi pemanggil tidak memiliki identitas terdaftar yang valid."
+  },
+  {
+    "no": "03",
+    "skenario": "Login dengan password salah",
+    "harapan": "401 INVALID_CREDENTIALS",
+    "kontrolRisiko": "Verifikasi password (scrypt timingSafeEqual)",
+    "statusAktual": 401,
+    "kodeError": "INVALID_CREDENTIALS",
+    "pesanError": "Kredensial tidak valid.",
+    "lulus": true,
+    "keterangan": "Verifikasi kriptografi scrypt gagal mencocokkan password pengguna."
+  },
+  {
+    "no": "04",
+    "skenario": "6 percobaan login salah dalam 60 detik dari IP sama",
+    "harapan": "429 TOO_MANY_ATTEMPTS",
+    "kontrolRisiko": "Brute force sederhana (OWASP API4)",
+    "statusAktual": 429,
+    "kodeError": "TOO_MANY_ATTEMPTS",
+    "pesanError": "Terlalu banyak percobaan login.",
+    "lulus": true,
+    "keterangan": "Rate limit login berbasis IP menahan serangan brute force credential."
+  },
+  {
+    "no": "05",
+    "skenario": "Reader POST /api/buku",
+    "harapan": "403 FORBIDDEN",
+    "kontrolRisiko": "Broken function-level authorization (OWASP API5)",
+    "statusAktual": 403,
+    "kodeError": "FORBIDDEN",
+    "pesanError": "Peran pengguna tidak diizinkan.",
+    "lulus": true,
+    "keterangan": "Identitas valid tapi role reader tidak memiliki izin operasi tulis (POST)."
+  },
+  {
+    "no": "06",
+    "skenario": "Admin POST body tersedia string",
+    "harapan": "400 INVALID_BOOK",
+    "kontrolRisiko": "Validasi input / mass assignment (OWASP API3)",
+    "statusAktual": 400,
+    "kodeError": "INVALID_BOOK",
+    "pesanError": "Isi judul dan tersedia tidak valid.",
+    "lulus": true,
+    "keterangan": "Tipe data tersedia wajib boolean, string ditolak oleh validasi skema."
+  },
+  {
+    "no": "07",
+    "skenario": "GET /api/buku/abc dengan token",
+    "harapan": "400 INVALID_ID",
+    "kontrolRisiko": "Validasi parameter URL",
+    "statusAktual": 400,
+    "kodeError": "INVALID_ID",
+    "pesanError": "ID buku tidak valid.",
+    "lulus": true,
+    "keterangan": "Parameter ID buku harus berupa integer positif (regex ^[1-9]\\d*$)."
+  },
+  {
+    "no": "08",
+    "skenario": "GET /api/buku/999 dengan token",
+    "harapan": "404 BOOK_NOT_FOUND",
+    "kontrolRisiko": "Keberadaan objek katalog",
+    "statusAktual": 404,
+    "kodeError": "BOOK_NOT_FOUND",
+    "pesanError": "Buku tidak ditemukan.",
+    "lulus": true,
+    "keterangan": "Data buku dengan ID 999 tidak ditemukan dalam array repositori."
+  },
+  {
+    "no": "09",
+    "skenario": "Token acak atau kedaluwarsa",
+    "harapan": "401 INVALID_TOKEN",
+    "kontrolRisiko": "Manajemen sesi (Session Hash Map)",
+    "statusAktual": 401,
+    "kodeError": "INVALID_TOKEN",
+    "pesanError": "Token salah atau kedaluwarsa.",
+    "lulus": true,
+    "keterangan": "Digest hash token tidak ditemukan di penyimpanan sesi aktif server."
+  },
+  {
+    "no": "10",
+    "skenario": "Token setelah logout",
+    "harapan": "401 INVALID_TOKEN",
+    "kontrolRisiko": "Pencabutan sesi aktif (Session Revocation)",
+    "statusAktual": 401,
+    "kodeError": "INVALID_TOKEN",
+    "pesanError": "Token salah atau kedaluwarsa.",
+    "lulus": true,
+    "keterangan": "Sesi token telah dihapus dari Map sesi saat logout, token dicabut."
+  },
+  {
+    "no": "11",
+    "skenario": "Content-Type text/plain saat POST admin",
+    "harapan": "415 UNSUPPORTED_MEDIA_TYPE",
+    "kontrolRisiko": "Kontrak media type (Strict MIME check)",
+    "statusAktual": 415,
+    "kodeError": "UNSUPPORTED_MEDIA_TYPE",
+    "pesanError": "Gunakan application/json.",
+    "lulus": true,
+    "keterangan": "Middleware jsonOnly menolak request tanpa header Content-Type application/json."
+  },
+  {
+    "no": "12",
+    "skenario": "Body lebih dari 10kb",
+    "harapan": "413 PAYLOAD_TOO_LARGE",
+    "kontrolRisiko": "Batas resource / DoS (OWASP API4)",
+    "statusAktual": 413,
+    "kodeError": "PAYLOAD_TOO_LARGE",
+    "pesanError": "Body melebihi 10kb.",
+    "lulus": true,
+    "keterangan": "Express body parser dengan limit 10kb memotong dan menolak payload raksasa."
+  },
+  {
+    "no": "13",
+    "skenario": "GET /health",
+    "harapan": "200 {\"status\":\"ok\"}",
+    "kontrolRisiko": "Observabilitas dasar sistem",
+    "statusAktual": 200,
+    "kodeError": "-",
+    "pesanError": "{\"status\":\"ok\"}",
+    "lulus": true,
+    "keterangan": "Endpoint health check publik mengembalikan respons kesehatan service."
+  },
+  {
+    "no": "14",
+    "skenario": "GET /openapi.json",
+    "harapan": "200 Dokumen JSON OpenAPI 3.1.0",
+    "kontrolRisiko": "Inventaris endpoint & kontrak API (OWASP API9)",
+    "statusAktual": 200,
+    "kodeError": "-",
+    "pesanError": "openapi: 3.1.0",
+    "lulus": true,
+    "keterangan": "Spesifikasi kontrak keamanan dan dokumentasi OpenAPI 3.1.0 disajikan."
+  },
+  {
+    "no": "15",
+    "skenario": "GET /docs/",
+    "harapan": "200 HTML Swagger UI",
+    "kontrolRisiko": "Dokumentasi interaktif Swagger",
+    "statusAktual": 200,
+    "kodeError": "-",
+    "pesanError": "Content-Type: text/html; charset=utf-8",
+    "lulus": true,
+    "keterangan": "Swagger UI interaktif disajikan oleh engine swagger-ui-express."
+  }
+]

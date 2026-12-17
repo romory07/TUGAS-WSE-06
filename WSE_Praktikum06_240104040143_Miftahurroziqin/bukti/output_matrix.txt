@@ -1,0 +1,22 @@
+=== MEMULAI PENGUJIAN 15 SKENARIO KEAMANAN API ===
+
+No | Skenario | Harapan | Aktual | Status | Kontrol/Risiko
+---|----------|---------|--------|--------|---------------
+01 | GET /api/buku tanpa Authorization | 401 TOKEN_REQUIRED | 401 TOKEN_REQUIRED | PASS | Broken authentication (OWASP API2)
+02 | Login dengan x-api-key salah | 401 INVALID_API_KEY | 401 INVALID_API_KEY | PASS | Identitas aplikasi (API Key)
+03 | Login dengan password salah | 401 INVALID_CREDENTIALS | 401 INVALID_CREDENTIALS | PASS | Verifikasi password (scrypt timingSafeEqual)
+04 | 6 percobaan login salah dalam 60 detik dari IP sama | 429 TOO_MANY_ATTEMPTS | 429 TOO_MANY_ATTEMPTS | PASS | Brute force sederhana (OWASP API4)
+05 | Reader POST /api/buku | 403 FORBIDDEN | 403 FORBIDDEN | PASS | Broken function-level authorization (OWASP API5)
+06 | Admin POST body tersedia string | 400 INVALID_BOOK | 400 INVALID_BOOK | PASS | Validasi input / mass assignment (OWASP API3)
+07 | GET /api/buku/abc dengan token | 400 INVALID_ID | 400 INVALID_ID | PASS | Validasi parameter URL
+08 | GET /api/buku/999 dengan token | 404 BOOK_NOT_FOUND | 404 BOOK_NOT_FOUND | PASS | Keberadaan objek katalog
+09 | Token acak atau kedaluwarsa | 401 INVALID_TOKEN | 401 INVALID_TOKEN | PASS | Manajemen sesi (Session Hash Map)
+10 | Token setelah logout | 401 INVALID_TOKEN | 401 INVALID_TOKEN | PASS | Pencabutan sesi aktif (Session Revocation)
+11 | Content-Type text/plain saat POST admin | 415 UNSUPPORTED_MEDIA_TYPE | 415 UNSUPPORTED_MEDIA_TYPE | PASS | Kontrak media type (Strict MIME check)
+12 | Body lebih dari 10kb | 413 PAYLOAD_TOO_LARGE | 413 PAYLOAD_TOO_LARGE | PASS | Batas resource / DoS (OWASP API4)
+13 | GET /health | 200 {"status":"ok"} | 200 - | PASS | Observabilitas dasar sistem
+14 | GET /openapi.json | 200 Dokumen JSON OpenAPI 3.1.0 | 200 - | PASS | Inventaris endpoint & kontrak API (OWASP API9)
+15 | GET /docs/ | 200 HTML Swagger UI | 200 - | PASS | Dokumentasi interaktif Swagger
+
+TOTAL PENGUJIAN: 15/15 LULUS
+Hasil pengujian matriks disimpan di: bukti/hasil-matriks-15.json
